@@ -7,7 +7,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
 const home = homePath(lang);
-const link = 'inline-flex items-center min-h-[48px] font-bold underline underline-offset-4 text-nb-bg hover:text-nb-yellow';
+const link = 'inline-flex items-center justify-center min-h-[48px] min-w-[48px] font-bold underline underline-offset-4 text-nb-bg hover:text-nb-yellow';
 ---
 <footer class="bg-nb-ink text-nb-bg py-12">
   <div class="container-nb flex flex-col gap-8 md:flex-row md:items-center md:justify-between">

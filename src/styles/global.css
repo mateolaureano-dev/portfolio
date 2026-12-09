@@ -55,6 +55,7 @@
   img, svg, video { display: block; max-width: 100%; }
   [id] { scroll-margin-top: calc(var(--header-h) + var(--sp-4)); }
   :focus-visible { outline: 3px dashed var(--nb-ink); outline-offset: 4px; }
+  main[tabindex="-1"]:focus { outline: none; }
 }
 
 /* ---------- Componentes ---------- */

@@ -24,6 +24,7 @@ const bg = accentBg[d.accent];
           src={d.cover}
           alt={d.coverAlt ?? d.title}
           widths={[360, 560, 800]}
+          quality={60}
           sizes={big ? '(min-width: 1024px) 560px, 90vw' : '(min-width: 768px) 520px, 90vw'}
           loading="lazy"
           decoding="async"

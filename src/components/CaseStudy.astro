@@ -60,7 +60,7 @@ const jsonLd = [
 ---
 <Base lang={lang} title={`${d.title} — ${t.meta.title}`} description={d.summary} ogType="article" ogImage={ogImage} ogImageAlt={d.coverAlt ?? d.title} jsonLd={jsonLd}>
   <Header lang={lang} />
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class:list={['section !pb-12 border-b-[3px] border-nb-ink dot-grid', accentBg[d.accent]]} aria-labelledby="case-title">
       <div class="container-nb">
         <a href={back} class="inline-flex items-center min-h-[48px] font-bold text-nb-ink underline underline-offset-4">&larr; {t.caseStudy.back}</a>
@@ -72,7 +72,8 @@ const jsonLd = [
 
     <section class="section !pb-8">
       <div class="container-nb grid gap-10 lg:grid-cols-[1fr_2fr]">
-        <dl class="card card-body flex flex-col gap-4 self-start">
+        <div class="card card-body flex flex-col gap-4 self-start">
+          <dl class="flex flex-col gap-4">
           <div><dt class="eyebrow !mb-0">{t.caseStudy.client}</dt><dd class="font-bold">{d.client}</dd></div>
           <div><dt class="eyebrow !mb-0">{t.caseStudy.role}</dt><dd class="font-bold">{d.role}</dd></div>
           <div><dt class="eyebrow !mb-0">{t.caseStudy.year}</dt><dd class="font-bold">{d.year}</dd></div>
@@ -80,6 +81,7 @@ const jsonLd = [
             <dt class="eyebrow">{t.caseStudy.stack}</dt>
             <dd><ul class="flex flex-wrap gap-2">{d.stack.map((s) => <li><Chip>{s}</Chip></li>)}</ul></dd>
           </div>
+          </dl>
           <div>
             {d.url ? (
               <Button href={d.url} variant="primary" external><ArrowIcon slot="icon" />{t.caseStudy.visit}</Button>
@@ -87,7 +89,7 @@ const jsonLd = [
               <p class="text-nb-ink-soft">{t.caseStudy.noLink}</p>
             )}
           </div>
-        </dl>
+        </div>
         <div class="flex flex-col gap-10 min-w-0">
           {d.cover && (
             <div class="frame" style={`--frame-accent: var(--nb-${d.accent})`}>

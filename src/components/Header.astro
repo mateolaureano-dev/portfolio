@@ -25,7 +25,7 @@ const switchHref = alternatePath(Astro.url.pathname, other);
       <span class="sr-only sm:hidden">{site.shortName}</span>
     </a>
 
-    <nav aria-label="Principal" class="hidden lg:flex items-center gap-1">
+    <nav aria-label={lang === 'es' ? 'Principal' : 'Main'} class="hidden lg:flex items-center gap-1">
       {links.map((l) => <a class="nav-link" href={l.href}>{l.label}</a>)}
     </nav>
 
@@ -34,16 +34,15 @@ const switchHref = alternatePath(Astro.url.pathname, other);
         href={switchHref}
         hreflang={other}
         lang={other}
-        aria-label={t.nav.langSwitch}
         class="inline-flex items-center justify-center min-w-[48px] min-h-[48px] font-mono font-bold uppercase text-nb-ink bg-nb-paper border-[3px] border-nb-ink rounded-nb shadow-nb-sm no-underline"
-      >{other}</a>
+      >{other}<span class="sr-only"> — {t.nav.langSwitch}</span></a>
       <a href={`${base}#contact`} class="btn btn-primary hidden sm:inline-flex !py-2 !shadow-nb-sm">{t.nav.cta}</a>
 
       <details class="lg:hidden relative group">
         <summary
           class="list-none [&::-webkit-details-marker]:hidden cursor-pointer inline-flex items-center justify-center min-w-[48px] min-h-[48px] px-3 font-mono font-bold bg-nb-yellow border-[3px] border-nb-ink rounded-nb shadow-nb-sm"
         >{t.nav.menu}</summary>
-        <nav aria-label="Principal" class="absolute right-0 top-full mt-3 w-[min(18rem,calc(100vw-3rem))] bg-nb-paper border-[3px] border-nb-ink rounded-nb shadow-nb p-3 flex flex-col">
+        <nav aria-label={t.nav.menu} class="absolute right-0 top-full mt-3 w-[min(18rem,calc(100vw-3rem))] bg-nb-paper border-[3px] border-nb-ink rounded-nb shadow-nb p-3 flex flex-col">
           {links.map((l) => <a class="nav-link" href={l.href}>{l.label}</a>)}
           <a href={`${base}#contact`} class="btn btn-primary mt-2">{t.nav.cta}</a>
         </nav>
