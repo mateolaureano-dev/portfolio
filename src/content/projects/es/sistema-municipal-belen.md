@@ -7,7 +7,7 @@ year: "2025 – hoy"
 stack: ["React", "TypeScript", "Firebase", "Cloud Functions", "Cloudflare", "GitHub Actions"]
 featured: true
 order: 1
-accent: yellow
+accent: electric
 metrics:
   - { value: "70+", label: "Cloud Functions" }
   - { value: "176", label: "rubros digitalizados" }

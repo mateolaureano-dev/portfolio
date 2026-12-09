@@ -1,17 +1,10 @@
 ---
+import { accentBg, type Accent } from '../accent';
 interface Props {
-  color?: 'paper' | 'yellow' | 'coral' | 'mint' | 'blue' | 'violet' | 'pink';
+  color?: 'paper' | Accent;
   class?: string;
 }
 const { color = 'paper', class: extra = '' } = Astro.props;
-const colors = {
-  paper: 'bg-nb-paper',
-  yellow: 'bg-nb-yellow',
-  coral: 'bg-nb-coral',
-  mint: 'bg-nb-mint',
-  blue: 'bg-nb-blue',
-  violet: 'bg-nb-violet',
-  pink: 'bg-nb-pink',
-} as const;
+const bg = color === 'paper' ? 'bg-nb-paper' : accentBg[color];
 ---
-<span class:list={['chip', colors[color], extra]}><slot /></span>
+<span class:list={['chip', bg, extra]}><slot /></span>

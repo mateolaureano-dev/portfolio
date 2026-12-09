@@ -8,7 +8,7 @@ stack: ["React", "Vite", "Firebase", "Cloud Run (Python)"]
 url: "https://octabero.com"
 featured: false
 order: 2
-accent: coral
+accent: sky
 metrics:
   - { value: "3", label: "piezas: tienda, panel y punto de venta" }
   - { value: "2FA", label: "en el panel por roles" }

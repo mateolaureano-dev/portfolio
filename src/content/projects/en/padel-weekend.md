@@ -8,7 +8,7 @@ stack: ["Astro", "Preact", "TypeScript", "Cloud Functions", "Zod"]
 url: "https://padelweekend.web.app"
 featured: false
 order: 3
-accent: mint
+accent: cyan
 metrics:
   - { value: "2", label: "editions run" }
   - { value: "74", label: "registrations" }

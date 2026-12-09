@@ -8,7 +8,7 @@ stack: ["Astro", "Python", "Gemini", "Twilio", "Vue 3"]
 url: "https://brillare.com.ar"
 featured: false
 order: 5
-accent: violet
+accent: periwinkle
 metrics:
   - { value: "1", label: "agente de IA en WhatsApp" }
   - { value: "2", label: "piezas: landing SEO local y panel de gestión" }

@@ -2,6 +2,7 @@
 import type { Lang } from '../i18n/ui';
 import { useTranslations, homePath, alternatePath } from '../i18n/utils';
 import { site } from '../config/site';
+import ThemeToggle from './ThemeToggle.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
@@ -17,10 +18,10 @@ const links = [
 ].map((l) => ({ ...l, href: `${base}#${l.id}` }));
 const switchHref = alternatePath(Astro.url.pathname, other);
 ---
-<header class="sticky top-0 z-50 bg-nb-bg border-b-[3px] border-nb-ink" style="min-height: var(--header-h)">
+<header class="sticky top-0 z-50 bg-nb-bg border-b-[3px] border-nb-line" style="min-height: var(--header-h)">
   <div class="container-nb flex items-center justify-between gap-3 py-2" style="min-height: var(--header-h)">
     <a href={home} class="flex items-center gap-2 no-underline text-nb-ink min-h-[48px]">
-      <span class="grid place-items-center w-10 h-10 bg-nb-yellow border-[3px] border-nb-ink rounded-nb font-display text-lg" aria-hidden="true">{site.initials}</span>
+      <span class="grid place-items-center w-10 h-10 bg-electric border-[3px] border-nb-line rounded-nb font-display text-lg" aria-hidden="true">{site.initials}</span>
       <span class="font-display text-lg hidden sm:inline">{site.shortName}</span>
       <span class="sr-only sm:hidden">{site.shortName}</span>
     </a>
@@ -34,15 +35,16 @@ const switchHref = alternatePath(Astro.url.pathname, other);
         href={switchHref}
         hreflang={other}
         lang={other}
-        class="inline-flex items-center justify-center min-w-[48px] min-h-[48px] font-mono font-bold uppercase text-nb-ink bg-nb-paper border-[3px] border-nb-ink rounded-nb shadow-nb-sm no-underline"
+        class="inline-flex items-center justify-center min-w-[48px] min-h-[48px] font-mono font-bold uppercase text-nb-ink bg-nb-paper border-[3px] border-nb-line rounded-nb shadow-nb-sm no-underline"
       >{other}<span class="sr-only"> — {t.nav.langSwitch}</span></a>
+      <ThemeToggle lang={lang} />
       <a href={`${base}#contact`} class="btn btn-primary hidden sm:inline-flex !py-2 !shadow-nb-sm">{t.nav.cta}</a>
 
       <details class="lg:hidden relative group">
         <summary
-          class="list-none [&::-webkit-details-marker]:hidden cursor-pointer inline-flex items-center justify-center min-w-[48px] min-h-[48px] px-3 font-mono font-bold bg-nb-yellow border-[3px] border-nb-ink rounded-nb shadow-nb-sm"
+          class="list-none [&::-webkit-details-marker]:hidden cursor-pointer inline-flex items-center justify-center min-w-[48px] min-h-[48px] px-3 font-mono font-bold bg-electric border-[3px] border-nb-line rounded-nb shadow-nb-sm"
         >{t.nav.menu}</summary>
-        <nav aria-label={t.nav.menu} class="absolute right-0 top-full mt-3 w-[min(18rem,calc(100vw-3rem))] bg-nb-paper border-[3px] border-nb-ink rounded-nb shadow-nb p-3 flex flex-col">
+        <nav aria-label={t.nav.menu} class="absolute right-0 top-full mt-3 w-[min(18rem,calc(100vw-3rem))] bg-nb-paper border-[3px] border-nb-line rounded-nb shadow-nb p-3 flex flex-col">
           {links.map((l) => <a class="nav-link" href={l.href}>{l.label}</a>)}
           <a href={`${base}#contact`} class="btn btn-primary mt-2">{t.nav.cta}</a>
         </nav>

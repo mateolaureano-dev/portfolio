@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const accents = ['yellow', 'coral', 'mint', 'blue', 'violet', 'pink'] as const;
+const accents = ['electric', 'sky', 'cyan', 'ice', 'periwinkle', 'cobalt'] as const;
 
 const projects = defineCollection({
   // ids look like "es/octabero" and "en/octabero"

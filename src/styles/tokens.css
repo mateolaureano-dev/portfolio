@@ -1,34 +1,54 @@
-/* Tokens del sistema neobrutalista. Fuente única de verdad.
-   Contraste calculado (WCAG 2.x) de --nb-ink (#111111, L=0.0056) sobre cada acento. */
+/* Tokens del sistema neobrutalista azul. Fuente unica de verdad.
+   Tema: data-theme="light" | "dark" en <html>. Sin atributo -> prefers-color-scheme.
+   Contraste WCAG 2.x calculado a mano (luminancia relativa).
+
+   --nb-on-accent #0a0f1f (L=0.0049) sobre acentos:
+     electric #3b82ff 5.3:1 | sky #7cc4ff 10.2:1 | cyan #22d3ee 10.6:1
+     ice #dbeafe 15.7:1     | periwinkle #a5b4fc 9.6:1 | cobalt #5b78ff 5.1:1
+
+   LIGHT  ink #0a0f1f / bg #f7faff 18.3:1 / paper #ffffff 19.1:1
+          ink-soft #3d4a68 / bg 8.4:1 / paper 8.8:1
+   DARK   ink #eaf1ff / bg #05070d 17.8:1 / paper #0f1730 15.7:1
+          ink-soft #a9b8d9 / bg 10.1:1 / paper 9.0:1
+   Banda  #0b2a8a con on-band #ffffff 12.3:1; separador sky sobre banda 6.5:1 */
+
 :root {
-  /* Superficies */
-  --nb-bg: #fff8e7;        /* crema de página */
-  --nb-paper: #ffffff;     /* cards */
-  --nb-ink: #111111;       /* texto, bordes, sombras (17.9:1 sobre bg) */
-  --nb-ink-soft: #3d3d3d;  /* texto secundario (9.7:1 sobre bg) */
+  /* Acentos (identicos en ambos temas) */
+  --nb-electric: #3b82ff;    /* principal, CTAs */
+  --nb-sky: #7cc4ff;
+  --nb-cyan: #22d3ee;
+  --nb-ice: #dbeafe;
+  --nb-periwinkle: #a5b4fc;
+  --nb-cobalt: #5b78ff;
+  --nb-on-accent: #0a0f1f;   /* texto sobre cualquier acento, igual en ambos temas */
 
-  /* Acentos: SIEMPRE con texto --nb-ink */
-  --nb-yellow: #ffd60a;    /* 13.4:1 */
-  --nb-coral:  #ff6b6b;    /* 6.8:1 */
-  --nb-mint:   #3ddc97;    /* 10.7:1 */
-  --nb-blue:   #5b8cff;    /* 6.0:1 */
-  --nb-violet: #b794f6;    /* 7.7:1 */
-  --nb-pink:   #ff9fd6;    /* 10.1:1 */
+  /* Tema claro (por defecto) */
+  color-scheme: light;
+  --nb-bg: #f7faff;
+  --nb-paper: #ffffff;
+  --nb-ink: #0a0f1f;
+  --nb-ink-soft: #3d4a68;
+  --nb-line: #0a0f1f;
+  --nb-shadow-c: #0a0f1f;
+  --nb-band: #0b2a8a;
+  --nb-on-band: #ffffff;
+  --nb-dot: color-mix(in srgb, #0a0f1f 14%, transparent);
+  --nb-focus: #0a0f1f;
 
-  /* Líneas y profundidad */
+  /* Lineas y profundidad */
   --nb-border-w: 3px;
   --nb-border-w-thin: 2px;
-  --nb-border: var(--nb-border-w) solid var(--nb-ink);
-  --nb-border-thin: var(--nb-border-w-thin) solid var(--nb-ink);
-  --nb-shadow-sm: 3px 3px 0 0 var(--nb-ink);
-  --nb-shadow:    6px 6px 0 0 var(--nb-ink);
-  --nb-shadow-hover: 8px 8px 0 0 var(--nb-ink);
-  --nb-shadow-lg: 10px 10px 0 0 var(--nb-ink);
-  --nb-shadow-none: 0 0 0 0 var(--nb-ink);
+  --nb-border: var(--nb-border-w) solid var(--nb-line);
+  --nb-border-thin: var(--nb-border-w-thin) solid var(--nb-line);
+  --nb-shadow-sm: 3px 3px 0 0 var(--nb-shadow-c);
+  --nb-shadow:    6px 6px 0 0 var(--nb-shadow-c);
+  --nb-shadow-hover: 8px 8px 0 0 var(--nb-shadow-c);
+  --nb-shadow-lg: 10px 10px 0 0 var(--nb-shadow-c);
+  --nb-shadow-none: 0 0 0 0 var(--nb-shadow-c);
   --nb-radius: 10px;
   --nb-radius-pill: 999px;
 
-  /* Tipografía */
+  /* Tipografia */
   --nb-font-display: "Archivo Black", "Arial Black", sans-serif;
   --nb-font-body: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
   --nb-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
@@ -45,15 +65,51 @@
   --sp-1: 0.25rem; --sp-2: 0.5rem; --sp-3: 0.75rem; --sp-4: 1rem; --sp-6: 1.5rem;
   --sp-8: 2rem; --sp-12: 3rem; --sp-16: 4rem; --sp-24: 6rem;
   --container: 1200px;
-  --header-h: 4.5rem;      /* alto del header sticky, para scroll-margin */
-  --tap: 48px;             /* tamaño mínimo de tap */
+  --header-h: 4.5rem;
+  --tap: 48px;
 
   /* Textura */
-  --nb-dot: color-mix(in srgb, var(--nb-ink) 12%, transparent);
   --nb-dot-size: 22px;
 
   /* Movimiento */
   --dur-fast: 120ms; --dur: 200ms;
   --ease-snap: cubic-bezier(0.2, 0.9, 0.3, 1.3);
   --dur-marquee: 30s;
+}
+
+/* Tema claro explicito */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+/* Tema oscuro explicito */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --nb-bg: #05070d;
+  --nb-paper: #0f1730;
+  --nb-ink: #eaf1ff;
+  --nb-ink-soft: #a9b8d9;
+  --nb-line: #c9d6f2;          /* bordes claros */
+  --nb-shadow-c: #3b82ff;      /* sombras duras en azul electrico */
+  --nb-band: #0b2a8a;
+  --nb-on-band: #ffffff;
+  --nb-dot: color-mix(in srgb, #c9d6f2 16%, transparent);
+  --nb-focus: #7cc4ff;
+}
+
+/* Sin data-theme: seguir el sistema (mismos valores que arriba) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --nb-bg: #05070d;
+    --nb-paper: #0f1730;
+    --nb-ink: #eaf1ff;
+    --nb-ink-soft: #a9b8d9;
+    --nb-line: #c9d6f2;
+    --nb-shadow-c: #3b82ff;
+    --nb-band: #0b2a8a;
+    --nb-on-band: #ffffff;
+    --nb-dot: color-mix(in srgb, #c9d6f2 16%, transparent);
+    --nb-focus: #7cc4ff;
+  }
 }

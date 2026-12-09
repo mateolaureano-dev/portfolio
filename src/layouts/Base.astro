@@ -35,7 +35,9 @@ const locale: Record<Lang, string> = { es: 'es_AR', en: 'en_US' };
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#fff8e7" />
+    <meta name="theme-color" content="#f7faff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#05070d" media="(prefers-color-scheme: dark)" />
+    <script is:inline src="/theme-init.js"></script>
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="es-AR" href={abs('es')} />
     <link rel="alternate" hreflang="en" href={abs('en')} />
@@ -64,5 +66,6 @@ const locale: Record<Lang, string> = { es: 'es_AR', en: 'en_US' };
   <body>
     <a class="skip-link" href="#main">{t.nav.skip}</a>
     <slot />
+    <script>import '../scripts/reveal';</script>
   </body>
 </html>

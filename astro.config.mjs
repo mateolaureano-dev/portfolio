@@ -16,5 +16,6 @@ export default defineConfig({
   integrations: [
     sitemap({ i18n: { defaultLocale: 'es', locales: { es: 'es-AR', en: 'en' } } }),
   ],
-  vite: { plugins: [tailwindcss()] },
+  // assetsInlineLimit 0: los scripts salen como archivo externo (CSP script-src 'self')
+  vite: { plugins: [tailwindcss()], build: { assetsInlineLimit: 0 } },
 });

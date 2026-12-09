@@ -1,10 +1,11 @@
-export type Accent = 'yellow' | 'coral' | 'mint' | 'blue' | 'violet' | 'pink';
+export type Accent = 'electric' | 'sky' | 'cyan' | 'ice' | 'periwinkle' | 'cobalt';
+// Clases .bg-* de global.css: fijan fondo y color de texto (--nb-on-accent).
 export const accentBg: Record<Accent, string> = {
-  yellow: 'bg-nb-yellow',
-  coral: 'bg-nb-coral',
-  mint: 'bg-nb-mint',
-  blue: 'bg-nb-blue',
-  violet: 'bg-nb-violet',
-  pink: 'bg-nb-pink',
+  electric: 'bg-electric',
+  sky: 'bg-sky',
+  cyan: 'bg-cyan',
+  ice: 'bg-ice',
+  periwinkle: 'bg-periwinkle',
+  cobalt: 'bg-cobalt',
 };
-export const accentCycle: Accent[] = ['yellow', 'mint', 'coral', 'blue', 'violet', 'pink'];
+export const accentCycle: Accent[] = ['electric', 'cyan', 'sky', 'cobalt', 'periwinkle', 'ice'];

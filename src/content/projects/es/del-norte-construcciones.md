@@ -8,7 +8,7 @@ stack: ["Astro", "TypeScript", "Tailwind CSS", "Firebase"]
 url: "https://delnorteconstrucciones.com"
 featured: false
 order: 4
-accent: blue
+accent: cobalt
 metrics:
   - { value: "83", label: "productos en el catálogo" }
   - { value: "2FA", label: "en el panel de administración" }

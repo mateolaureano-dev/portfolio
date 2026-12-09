@@ -1,4 +1,5 @@
 ---
+import Sparkle from './deco/Sparkle.astro';
 import { getCollection } from 'astro:content';
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
@@ -15,11 +16,13 @@ const rest = entries.filter((e) => e !== featured);
 ---
 <section id="work" class="section" aria-labelledby="work-title">
   <div class="container-nb">
-    <SectionHeader id="work-title" eyebrow={t.projects.eyebrow} title={t.projects.title} lead={t.projects.lead} />
+    <SectionHeader id="work-title" eyebrow={t.projects.eyebrow} title={t.projects.title} lead={t.projects.lead}>
+      <Sparkle size={64} class="absolute right-2 -top-2 rotate-12 text-nb-cyan hidden sm:block" data-reveal="pop" data-float="twinkle" style="--i:3" />
+    </SectionHeader>
     <div class="grid gap-10">
       {featured && <ProjectCard lang={lang} entry={featured} big />}
       <div class="grid gap-10 md:grid-cols-2">
-        {rest.map((e) => <ProjectCard lang={lang} entry={e} />)}
+        {rest.map((e, i) => <ProjectCard lang={lang} entry={e} i={i % 2} />)}
       </div>
     </div>
   </div>

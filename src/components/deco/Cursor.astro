@@ -1,0 +1,5 @@
+---
+interface Props { class?: string; size?: number; [k: string]: unknown }
+const { class: extra = '', size = 40 , ...rest } = Astro.props;
+---
+<svg {...rest} class:list={['deco', extra]} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width={size} height={size} aria-hidden="true" focusable="false"><path d="M5 3l20 11-9 2 5 10-4 2-5-10-7 6z" fill="currentColor" stroke="var(--nb-line)" stroke-width="2.5" stroke-linejoin="round"/></svg>

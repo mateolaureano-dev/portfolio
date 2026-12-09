@@ -8,16 +8,15 @@ const items = t.metrics.items;
 ---
 <section aria-label={t.metrics.label} class="marquee">
   <ul class="sr-only">
-    {items.map((i) => <li>{i.value} {i.label}</li>)}
+    {items.map((i) => <li>{i}</li>)}
   </ul>
   <div class="marquee-track gap-0" aria-hidden="true">
     {[0, 1].map(() => (
-      <div class="flex gap-8 pr-8 items-baseline shrink-0">
+      <div class="flex gap-8 pr-8 items-center shrink-0">
         {items.map((i) => (
-          <span class="inline-flex items-baseline gap-3">
-            <span class="text-[1.9em] leading-none">{i.value}</span>
-            <span class="font-body text-base font-bold">{i.label}</span>
-            <span class="font-display" aria-hidden="true">✺</span>
+          <span class="inline-flex items-center gap-8">
+            <span class="text-[1.6em] leading-none whitespace-nowrap">{i}</span>
+            <span class="marquee-sep" aria-hidden="true">✦</span>
           </span>
         ))}
       </div>

@@ -1,0 +1,76 @@
+---
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import SunIcon from './icons/SunIcon.astro';
+import MoonIcon from './icons/MoonIcon.astro';
+interface Props { lang: Lang }
+const t = useTranslations(Astro.props.lang);
+---
+<button
+  type="button"
+  data-theme-toggle
+  data-label-to-light={t.nav.themeToLight}
+  data-label-to-dark={t.nav.themeToDark}
+  aria-label={t.nav.themeToDark}
+  aria-pressed="false"
+  class="theme-toggle inline-flex items-center justify-center w-[48px] h-[48px] shrink-0 cursor-pointer text-nb-ink bg-nb-paper border-[3px] border-nb-line rounded-nb shadow-nb-sm"
+>
+  <span class="theme-icon-sun"><SunIcon /></span>
+  <span class="theme-icon-moon"><MoonIcon /></span>
+</button>
+
+<style is:global>
+  /* Muestra la luna en claro (accion: ir a oscuro) y el sol en oscuro. */
+  .theme-icon-sun { display: none; }
+  :root[data-theme="dark"] .theme-icon-sun { display: block; }
+  :root[data-theme="dark"] .theme-icon-moon { display: none; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .theme-icon-sun { display: block; }
+    :root:not([data-theme="light"]) .theme-icon-moon { display: none; }
+  }
+  .theme-toggle:active { transform: translate(3px, 3px); box-shadow: none; }
+</style>
+
+<script>
+  const BG = { light: '#f7faff', dark: '#05070d' } as const;
+  const root = document.documentElement;
+  const mq = window.matchMedia('(prefers-color-scheme: dark)');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+
+  const effective = (): 'light' | 'dark' => {
+    const d = root.dataset.theme;
+    if (d === 'light' || d === 'dark') return d;
+    return mq.matches ? 'dark' : 'light';
+  };
+
+  const sync = () => {
+    const theme = effective();
+    buttons.forEach((b) => {
+      b.setAttribute('aria-pressed', String(theme === 'dark'));
+      b.setAttribute('aria-label', (theme === 'dark' ? b.dataset.labelToLight : b.dataset.labelToDark) ?? '');
+    });
+    const manual = root.dataset.theme === 'light' || root.dataset.theme === 'dark';
+    document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((m) => {
+      const media = m.dataset.media ?? m.getAttribute('media') ?? '';
+      if (!m.dataset.media) m.dataset.media = media;
+      if (manual) {
+        m.removeAttribute('media');
+        m.content = BG[theme];
+      } else {
+        m.setAttribute('media', media);
+        m.content = media.includes('dark') ? BG.dark : BG.light;
+      }
+    });
+  };
+
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const next = effective() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch {}
+      sync();
+    }),
+  );
+  mq.addEventListener('change', sync);
+  sync();
+</script>

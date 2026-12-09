@@ -9,8 +9,9 @@ interface Props {
 const { eyebrow, title, lead, id, align = 'left' } = Astro.props;
 const center = align === 'center';
 ---
-<header class:list={['mb-12 flex flex-col', center ? 'items-center text-center' : 'items-start']}>
-  <p class="eyebrow eyebrow-boxed">{eyebrow}</p>
-  <h2 id={id} class="h-section">{title}</h2>
-  {lead && <p class:list={['lead mt-4', center && 'mx-auto']}>{lead}</p>}
+<header class:list={['relative mb-12 flex flex-col', center ? 'items-center text-center' : 'items-start']}>
+  <p class="eyebrow eyebrow-boxed" data-reveal="slide">{eyebrow}</p>
+  <h2 id={id} class="h-section" data-reveal="rise" style="--i:1">{title}</h2>
+  <slot />
+  {lead && <p class:list={['lead mt-4', center && 'mx-auto']} data-reveal="rise" style="--i:2">{lead}</p>}
 </header>

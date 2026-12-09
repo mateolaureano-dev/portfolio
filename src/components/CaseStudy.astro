@@ -61,18 +61,18 @@ const jsonLd = [
 <Base lang={lang} title={`${d.title} — ${t.meta.title}`} description={d.summary} ogType="article" ogImage={ogImage} ogImageAlt={d.coverAlt ?? d.title} jsonLd={jsonLd}>
   <Header lang={lang} />
   <main id="main" tabindex="-1">
-    <section class:list={['section !pb-12 border-b-[3px] border-nb-ink dot-grid', accentBg[d.accent]]} aria-labelledby="case-title">
+    <section class:list={['section !pb-12 border-b-[3px] border-nb-line dot-grid', accentBg[d.accent]]} aria-labelledby="case-title">
       <div class="container-nb">
-        <a href={back} class="inline-flex items-center min-h-[48px] font-bold text-nb-ink underline underline-offset-4">&larr; {t.caseStudy.back}</a>
-        <p class="eyebrow eyebrow-boxed block w-fit mt-4">{t.projects.eyebrow}</p>
-        <h1 id="case-title" class="h-display break-words">{d.title}</h1>
-        <p class="lead mt-6 !text-nb-ink">{d.summary}</p>
+        <a href={back} class="inline-flex items-center min-h-[48px] font-bold text-nb-on-accent underline underline-offset-4" data-reveal="slide">&larr; {t.caseStudy.back}</a>
+        <p class="eyebrow eyebrow-boxed block w-fit mt-4" data-reveal="slide" style="--i:1">{t.projects.eyebrow}</p>
+        <h1 id="case-title" class="h-display break-words" data-reveal="rise" style="--i:2">{d.title}</h1>
+        <p class="lead mt-6 !text-nb-on-accent" data-reveal="rise" style="--i:3">{d.summary}</p>
       </div>
     </section>
 
     <section class="section !pb-8">
       <div class="container-nb grid gap-10 lg:grid-cols-[1fr_2fr]">
-        <div class="card card-body flex flex-col gap-4 self-start">
+        <div class="card card-body flex flex-col gap-4 self-start" data-reveal="stamp">
           <dl class="flex flex-col gap-4">
           <div><dt class="eyebrow !mb-0">{t.caseStudy.client}</dt><dd class="font-bold">{d.client}</dd></div>
           <div><dt class="eyebrow !mb-0">{t.caseStudy.role}</dt><dd class="font-bold">{d.role}</dd></div>
@@ -92,7 +92,7 @@ const jsonLd = [
         </div>
         <div class="flex flex-col gap-10 min-w-0">
           {d.cover && (
-            <div class="frame" style={`--frame-accent: var(--nb-${d.accent})`}>
+            <div class="frame" data-reveal="stamp" style={`--frame-accent: var(--nb-${d.accent}); --i:1`}>
               <Image src={d.cover} alt={d.coverAlt ?? d.title} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 760px, 90vw" loading="eager" fetchpriority="high" class="border-0" />
             </div>
           )}
@@ -100,8 +100,8 @@ const jsonLd = [
             <div>
               <h2 class="h-section !text-[length:var(--fs-h3)] mb-4">{t.caseStudy.results}</h2>
               <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {d.metrics.map((m) => (
-                  <li class="card card-body !p-4">
+                {d.metrics.map((m, i) => (
+                  <li class="card card-body !p-4" data-reveal="stamp" style={`--i:${i % 3}`}>
                     <p class="font-display text-4xl leading-none break-words">{m.value}</p>
                     <p class="mt-2">{m.label}</p>
                   </li>
@@ -115,16 +115,16 @@ const jsonLd = [
 
     <section class="section !pt-8">
       <div class="container-nb">
-        <div class="prose-nb"><Content /></div>
+        <div class="prose-nb" data-reveal="fade"><Content /></div>
       </div>
     </section>
 
     <section class="section !pt-0" aria-labelledby="case-cta">
       <div class="container-nb">
-        <div class="card bg-nb-yellow">
-          <div class="card-body flex flex-col gap-4 items-start !bg-nb-yellow">
+        <div class="card bg-electric" data-reveal="stamp">
+          <div class="card-body flex flex-col gap-4 items-start">
             <h2 id="case-cta" class="h-section">{t.caseStudy.ctaTitle}</h2>
-            <p class="lead !text-nb-ink">{t.caseStudy.ctaText}</p>
+            <p class="lead !text-nb-on-accent">{t.caseStudy.ctaText}</p>
             <Button href={waLink(t.caseStudy.waMessage.replace('{project}', d.title))} variant="whatsapp" external>
               <WhatsappIcon slot="icon" />{t.caseStudy.ctaButton}
             </Button>

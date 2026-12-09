@@ -1,0 +1,146 @@
+/* Movimiento del portfolio. Solo transform/opacity (+ clip-path en highlight) y las
+   propiedades individuales `translate`/`scale`/`rotate`, que componen con los `transform`
+   de hover y con las clases rotate-* de Tailwind sin pisarlos.
+   Estado inicial oculto SOLO bajo html.js y sin prefers-reduced-motion: sin JS todo se ve. */
+
+:root {
+  --dur-reveal: 450ms;
+  --stagger: 70ms;
+}
+
+/* Sombra dura del bloque azul del hero (simulada: se traslada de 0 al offset). Siempre visible. */
+[data-hero-visual]::after {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 74%;
+  background: var(--nb-shadow-c); border-radius: var(--nb-radius);
+  translate: 10px 10px; pointer-events: none;
+}
+/* Linea del timeline como pseudo (mismo trazo que el border-left original) */
+.timeline { position: relative; }
+.timeline::before {
+  content: ""; position: absolute; left: -3px; top: 0; bottom: 0; width: 3px;
+  background: var(--nb-line); transform-origin: top; pointer-events: none;
+}
+
+/* Indice de stagger de los items del visual del hero (por posicion) */
+[data-hero-visual] > :nth-child(2) { --i: 0; }
+[data-hero-visual] > :nth-child(1) { --i: 1; }
+[data-hero-visual] picture img { --i: 2; }
+[data-hero-visual] > :nth-child(4) { --i: 4; }
+[data-hero-visual] > :nth-child(5) { --i: 5; }
+[data-hero-visual] > :nth-child(6) { --i: 6; }
+[data-hero-visual] > :nth-child(7) { --i: 7; }
+[data-hero-visual] > :nth-child(8) { --i: 8; }
+[data-hero-visual] > :nth-child(9) { --i: 9; }
+[data-hero-visual] > :nth-child(10) { --i: 10; }
+[data-hero-visual] > :nth-child(11) { --i: 11; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes mo-rise  { from { opacity: 0; translate: 0 24px; } }
+  @keyframes mo-lift  { from { opacity: 0; translate: 0 48px; } }
+  @keyframes mo-slide { from { opacity: 0; translate: -32px 0; } }
+  @keyframes mo-stamp { from { opacity: 0; translate: -10px -10px; } }
+  @keyframes mo-pop   { from { opacity: 0; scale: 0.6; rotate: -18deg; } }
+  @keyframes mo-fade  { from { opacity: 0; } }
+  @keyframes mo-wipe  { from { clip-path: inset(-6px calc(100% + 8px) -6px calc(-6px)); } to { clip-path: inset(-6px); } }
+  @keyframes mo-draw  { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes mo-grow-y { from { scale: 1 0; } }
+  @keyframes mo-shadow { from { opacity: 0; translate: 0 0; } }
+  @keyframes mo-float { to { translate: 0 -6px; } }
+  @keyframes mo-twinkle { 50% { scale: 1.18; } }
+  @keyframes mo-spin { to { rotate: 360deg; } }
+
+  /* Intro del hero (texto): corre al cargar, sin depender de JS */
+  [data-intro] {
+    animation: mo-rise var(--dur-reveal) var(--ease-snap) calc(var(--i, 0) * var(--stagger)) backwards;
+  }
+  #hero-title .highlight {
+    animation: mo-wipe 380ms var(--ease-snap) 320ms backwards;
+  }
+
+  /* Variantes */
+  [data-reveal="rise"]  { --anim: mo-rise; }
+  [data-reveal="lift"]  { --anim: mo-lift; }
+  [data-reveal="slide"] { --anim: mo-slide; }
+  [data-reveal="stamp"] { --anim: mo-stamp; }
+  [data-reveal="pop"]   { --anim: mo-pop; }
+  [data-reveal="fade"]  { --anim: mo-fade; }
+
+  /* Oculto antes del reveal (solo con JS) */
+  html.js [data-reveal]:not([data-reveal="group"], [data-reveal="draw"]):not(.in) { opacity: 0; }
+  html.js [data-reveal="group"]:not(.in)::after,
+  html.js [data-hero-visual]:not(.in)::after { opacity: 0; }
+  html.js .timeline { border-left-color: transparent; }
+  html.js .timeline:not(.in)::before { scale: 1 0; }
+  html.js [data-reveal="draw"] path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+  /* Reveal (una vez: el observer hace unobserve) */
+  [data-reveal].in:not([data-reveal="group"], [data-reveal="draw"]) {
+    animation: var(--anim, mo-rise) var(--dur-reveal) var(--ease-snap) calc(var(--i, 0) * var(--stagger)) backwards;
+  }
+  [data-reveal="draw"].in path {
+    animation: mo-draw 900ms ease-out calc(var(--i, 0) * var(--stagger)) backwards;
+    stroke-dashoffset: 0;
+  }
+  [data-hero-visual].in::after {
+    animation: mo-shadow 420ms var(--ease-snap) 150ms backwards;
+  }
+  .timeline.in::before { animation: mo-grow-y 1100ms cubic-bezier(0.3, 0.7, 0.2, 1) backwards; }
+  [data-reveal].in.ns, .timeline.in.ns::before { animation: none !important; }
+
+  /* Decorativos continuos: pausados hasta que su seccion es visible (.is-live) */
+  [data-float] {
+    --fd: calc(4s + var(--i, 0) * 0.35s);
+    animation: mo-float var(--fd) ease-in-out calc(var(--i, 0) * -0.9s) infinite alternate;
+    animation-play-state: paused;
+  }
+  [data-float="twinkle"] {
+    animation: mo-twinkle 2.6s ease-in-out calc(var(--i, 0) * var(--stagger) + 700ms) infinite;
+    animation-play-state: paused;
+  }
+  [data-float="spin"] {
+    animation: mo-spin 14s linear calc(var(--i, 0) * var(--stagger) + 700ms) infinite;
+    animation-play-state: paused;
+  }
+  [data-float].in:not([data-float="twinkle"], [data-float="spin"]) {
+    animation:
+      var(--anim, mo-pop) var(--dur-reveal) var(--ease-snap) calc(var(--i, 0) * var(--stagger)) backwards,
+      mo-float var(--fd) ease-in-out calc(var(--i, 0) * -0.9s) infinite alternate;
+    animation-play-state: running, paused;
+  }
+  [data-float="twinkle"].in {
+    animation:
+      mo-pop var(--dur-reveal) var(--ease-snap) calc(var(--i, 0) * var(--stagger)) backwards,
+      mo-twinkle 2.6s ease-in-out calc(var(--i, 0) * var(--stagger) + 700ms) infinite;
+    animation-play-state: running, paused;
+  }
+  [data-float="spin"].in {
+    animation:
+      mo-pop var(--dur-reveal) var(--ease-snap) calc(var(--i, 0) * var(--stagger)) backwards,
+      mo-spin 14s linear calc(var(--i, 0) * var(--stagger) + 700ms) infinite;
+    animation-play-state: running, paused;
+  }
+  .is-live [data-float] { animation-play-state: running; }
+  .is-live [data-float].in { animation-play-state: running, running; }
+  [data-float].in.ns { animation: mo-float var(--fd) ease-in-out infinite alternate !important; animation-play-state: paused !important; }
+  .is-live [data-float].in.ns { animation-play-state: running !important; }
+
+  /* Marquee: en pausa cuando no se ve (solo con JS) */
+  html.js .marquee-track { animation-play-state: paused; }
+  html.js .marquee.is-live .marquee-track { animation-play-state: running; }
+
+  /* Tilt sutil en hover de project cards */
+  @media (hover: hover) {
+    .card-tilt { transition: transform var(--dur-fast), box-shadow var(--dur-fast), rotate var(--dur) var(--ease-snap), background-color var(--dur), color var(--dur), border-color var(--dur); }
+    .card-tilt:hover { rotate: -0.8deg; }
+  }
+
+  /* Barra de progreso de scroll: solo con soporte nativo, sin JS */
+  @supports (animation-timeline: scroll()) {
+    body::before {
+      content: ""; position: fixed; left: 0; right: 0; top: var(--header-h); height: 4px; z-index: 49;
+      background: var(--nb-electric); transform-origin: 0 50%; pointer-events: none;
+      animation: mo-progress linear both; animation-timeline: scroll(root);
+    }
+    @keyframes mo-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+}

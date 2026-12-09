@@ -11,28 +11,34 @@ Neobrutalism = **flat saturated color + thick black outlines + hard offset shado
 
 Every color/size in components comes from a token. Never hard-code hex/px in components.
 
+**Palette = blues. Light theme = blues + white; dark theme = blues + black.** Theme via `data-theme="light"|"dark"` on `<html>` (set by a pre-paint script); no attribute → `prefers-color-scheme`. Components use ONLY semantic tokens (never hex, never raw accents for text/borders).
+
 ```css
 :root {
-  /* Color — surfaces */
-  --nb-bg: #fff8e7;        /* cream page background */
-  --nb-paper: #ffffff;     /* cards */
-  --nb-ink: #111111;       /* text, borders, shadows */
-  --nb-ink-soft: #3d3d3d;  /* secondary text (≥ 10:1 on bg) */
+  /* Accents — same in both themes; ALWAYS paired with --nb-on-accent (#0a0f1f) */
+  --nb-electric:   #3b82ff;  /* 5.3:1 — primary CTA */
+  --nb-sky:        #7cc4ff;  /* 10.2:1 */
+  --nb-cyan:       #22d3ee;  /* 10.6:1 — also WhatsApp button */
+  --nb-ice:        #dbeafe;  /* 15.7:1 */
+  --nb-periwinkle: #a5b4fc;  /* 9.6:1 */
+  --nb-cobalt:     #5b78ff;  /* 5.1:1 */
+  --nb-on-accent:  #0a0f1f;
 
-  /* Color — accents (ALWAYS paired with --nb-ink text: all ≥ 5:1) */
-  --nb-yellow: #ffd60a;
-  --nb-coral:  #ff6b6b;
-  --nb-mint:   #3ddc97;
-  --nb-blue:   #5b8cff;
-  --nb-violet: #b794f6;
-  --nb-pink:   #ff9fd6;
+  /* Semantic — LIGHT (default) */
+  --nb-bg: #f7faff;  --nb-paper: #ffffff;
+  --nb-ink: #0a0f1f;       /* 18.3:1 bg / 19.1:1 paper */
+  --nb-ink-soft: #3d4a68;  /* 8.4:1 bg / 8.8:1 paper */
+  --nb-line: #0a0f1f;      /* borders */
+  --nb-shadow-c: #0a0f1f;  /* hard shadows */
+  --nb-band: #0b2a8a; --nb-on-band: #ffffff;  /* full-bleed bands (12.3:1) */
+  --nb-dot: …;  --nb-focus: #0a0f1f;
 
-  /* Lines & depth */
+  /* Lines & depth (shadows use --nb-shadow-c, borders use --nb-line) */
   --nb-border-w: 3px;
-  --nb-border: var(--nb-border-w) solid var(--nb-ink);
-  --nb-shadow-sm: 3px 3px 0 0 var(--nb-ink);
-  --nb-shadow:    6px 6px 0 0 var(--nb-ink);
-  --nb-shadow-lg: 10px 10px 0 0 var(--nb-ink);
+  --nb-border: var(--nb-border-w) solid var(--nb-line);
+  --nb-shadow-sm: 3px 3px 0 0 var(--nb-shadow-c);
+  --nb-shadow:    6px 6px 0 0 var(--nb-shadow-c);
+  --nb-shadow-lg: 10px 10px 0 0 var(--nb-shadow-c);
   --nb-radius: 10px;       /* use 0 for "raw" pieces like marquee/tags if desired */
   --nb-radius-pill: 999px;
 
@@ -58,6 +64,12 @@ Every color/size in components comes from a token. Never hard-code hex/px in com
   --ease-snap: cubic-bezier(.2, .9, .3, 1.3);
 }
 ```
+
+**Dark overrides** (`:root[data-theme="dark"]` and `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) }`): `--nb-bg #05070d`, `--nb-paper #0f1730` (deep navy), `--nb-ink #eaf1ff` (17.8:1 / 15.7:1), `--nb-ink-soft #a9b8d9` (10.1:1 / 9.0:1), `--nb-line #c9d6f2` (light borders), `--nb-shadow-c #3b82ff` (electric hard shadows — black on black is invisible), `--nb-focus #7cc4ff`. Accents unchanged.
+
+**Decorative utilities**: `.halftone` (dot screen), `.outline-cutout` (transparent PNG with hard outline + offset shadow), `.grid-lines` (graph paper), `.dot-grid`, `.marquee-sep` (✦ in sky). Theme changes animate 200ms (off under reduced motion).
+
+**Temporary aliases** (`yellow→electric, coral→sky, mint→cyan, blue→cobalt, violet→periwinkle, pink→ice`, `border-nb-ink→line`) exist in `global.css` marked `TEMP alias — remove after migration`.
 
 Fonts are self-hosted with `@fontsource` (latin subset only). Display font only for h1/h2 and big numbers; body font for everything else; mono for labels, chips, metadata.
 
@@ -99,9 +111,10 @@ Variants change only `background` (primary = yellow, secondary = paper, whatsapp
 
 ## 4. Accessibility guardrails (non-negotiable)
 
-- Text on accents is always `--nb-ink` (all accent pairs ≥ 5:1). White text on accents is forbidden.
-- Body text never on yellow/pink large areas for long paragraphs — use paper/cream.
-- Focus visible everywhere (dashed ink outline). Tap targets ≥ 48px.
+- Text on any accent is always `--nb-on-accent` (every accent ≥ 4.5:1, ratios annotated in `tokens.css`). Never `--nb-ink` on accents (it turns white in dark) and never white text on accents. Any new/changed accent must be re-checked with the WCAG formula.
+- `--nb-ink` and `--nb-ink-soft` must be ≥ 4.5:1 on both `--nb-bg` and `--nb-paper` in BOTH themes.
+- Body text never on large accent areas for long paragraphs — use paper/bg.
+- Focus visible everywhere (dashed `--nb-focus` outline). Tap targets ≥ 48px.
 - `prefers-reduced-motion: reduce` → no marquee animation, no lift transforms, no scroll reveals.
 - Decorative shapes `aria-hidden="true"`. Semantic headings in order.
 - Don't rely on color alone for state (active nav = color + underline bar).

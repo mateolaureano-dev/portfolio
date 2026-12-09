@@ -6,15 +6,15 @@ import { useTranslations, projectPath, slugFromId } from '../i18n/utils';
 import { accentBg } from './accent';
 import Chip from './ui/Chip.astro';
 import ArrowIcon from './icons/ArrowIcon.astro';
-interface Props { lang: Lang; entry: CollectionEntry<'projects'>; big?: boolean }
-const { lang, entry, big = false } = Astro.props;
+interface Props { lang: Lang; entry: CollectionEntry<'projects'>; big?: boolean; i?: number }
+const { lang, entry, big = false, i = 0 } = Astro.props;
 const t = useTranslations(lang);
 const d = entry.data;
 const href = projectPath(lang, slugFromId(entry.id));
 const bg = accentBg[d.accent];
 ---
-<article class:list={['card card-interactive relative flex flex-col h-full', big && 'lg:grid lg:grid-cols-2']}>
-  <div class="flex flex-col border-b-[3px] border-nb-ink lg:border-b-0 lg:border-r-[3px]">
+<article class:list={['card card-interactive card-tilt relative flex flex-col h-full', big && 'lg:grid lg:grid-cols-2']} data-reveal="stamp" style={`--i:${i}`}>
+  <div class="flex flex-col border-b-[3px] border-nb-line lg:border-b-0 lg:border-r-[3px]">
     <div class:list={['card-header', bg]}>
       <span>{d.year} · {d.client}{big ? ` · ${t.projects.flagship}` : ''}</span>
     </div>
@@ -28,7 +28,7 @@ const bg = accentBg[d.accent];
           sizes={big ? '(min-width: 1024px) 560px, 90vw' : '(min-width: 768px) 520px, 90vw'}
           loading="lazy"
           decoding="async"
-          class="w-full h-auto border-[3px] border-nb-ink rounded-nb"
+          class="w-full h-auto border-[3px] border-nb-line rounded-nb"
         />
       </div>
     ) : (

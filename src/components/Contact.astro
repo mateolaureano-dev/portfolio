@@ -1,4 +1,6 @@
 ---
+import ScribbleArrow from './deco/ScribbleArrow.astro';
+import Asterisk from './deco/Asterisk.astro';
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
 import { site, waLink, mailLink } from '../config/site';
@@ -12,13 +14,17 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
-<section id="contact" class="section bg-nb-yellow border-y-[3px] border-nb-ink dot-grid relative overflow-x-clip" aria-labelledby="contact-title">
-  <div class="container-nb">
-    <Sticker color="mint" rotate={5} class="mb-6">{t.contact.available}</Sticker>
+<section id="contact" class="section bg-electric border-y-[3px] border-nb-line dot-grid relative overflow-x-clip" aria-labelledby="contact-title">
+  <div data-reveal="fade" class="deco halftone absolute -right-10 top-0 w-[28rem] h-[28rem] max-w-[80%] pointer-events-none" style="--halftone-size: 14px" aria-hidden="true"></div>
+  <div class="deco absolute -right-16 -bottom-16 w-56 h-56 rounded-full border-[3px] border-nb-line bg-nb-band pointer-events-none hidden md:block" aria-hidden="true" data-reveal="pop" style="--i:3"></div>
+  <Asterisk size={64} class="absolute right-[12%] top-10 text-nb-cyan hidden md:block" data-reveal="pop" data-float="spin" style="--i:4" />
+  <div class="container-nb relative">
+    <Sticker color="cyan" rotate={5} class="mb-6" data-reveal="pop">{t.contact.available}</Sticker>
     <p class="eyebrow eyebrow-boxed block w-fit">{t.contact.eyebrow}</p>
-    <h2 id="contact-title" class="h-display">{t.contact.title}</h2>
-    <p class="lead mt-6 !text-nb-ink">{t.contact.lead}</p>
-    <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-4">
+    <h2 id="contact-title" class="h-display">{t.contact.title.split(' ').map((w, i, a) => (<><span class="inline-block" data-reveal="rise" style={`--i:${i}`}>{w}</span>{i < a.length - 1 ? ' ' : ''}</>))}</h2>
+    <p class="lead mt-6 !text-nb-on-accent" data-reveal="rise" style="--i:1">{t.contact.lead}</p>
+    <ScribbleArrow size={96} class="mt-6 ml-2 -rotate-12 text-nb-on-accent hidden md:block" data-reveal="draw" style="--i:2" />
+    <div class="mt-2 flex flex-col sm:flex-row sm:flex-wrap gap-4">
       <Button href={mailLink(t.contact.emailSubject)} variant="secondary"><MailIcon slot="icon" />{t.contact.email}</Button>
       <Button href={waLink(t.contact.waMessage)} variant="whatsapp" external><WhatsappIcon slot="icon" />{t.contact.whatsapp}</Button>
       <Button href={site.cvPath} variant="secondary" download><DownloadIcon slot="icon" />{t.contact.cv}</Button>

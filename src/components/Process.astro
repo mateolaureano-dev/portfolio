@@ -1,4 +1,5 @@
 ---
+import Asterisk from './deco/Asterisk.astro';
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
 import SectionHeader from './ui/SectionHeader.astro';
@@ -7,12 +8,14 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 ---
-<section id="process" class="section bg-nb-paper border-y-[3px] border-nb-ink" aria-labelledby="process-title">
+<section id="process" class="section bg-nb-paper border-y-[3px] border-nb-line" aria-labelledby="process-title">
   <div class="container-nb">
-    <SectionHeader id="process-title" eyebrow={t.process.eyebrow} title={t.process.title} lead={t.process.lead} />
+    <SectionHeader id="process-title" eyebrow={t.process.eyebrow} title={t.process.title} lead={t.process.lead}>
+      <Asterisk size={56} class="absolute right-2 top-0 text-nb-periwinkle hidden sm:block" data-reveal="pop" data-float="spin" style="--i:3" />
+    </SectionHeader>
     <ol class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {t.process.steps.map((s, i) => (
-        <li class="card flex flex-col">
+        <li class="card flex flex-col" data-reveal="stamp" style={`--i:${i % 3}`}>
           <div class:list={['card-header flex items-center justify-between', accentBg[accentCycle[i % accentCycle.length]]]}>
             <span class="font-display text-4xl leading-none" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           </div>

@@ -9,7 +9,11 @@ import Sticker from './ui/Sticker.astro';
 import ArrowIcon from './icons/ArrowIcon.astro';
 import DownloadIcon from './icons/DownloadIcon.astro';
 import WhatsappIcon from './icons/WhatsappIcon.astro';
-import photo from '../assets/mateo.png';
+import cutout from '../assets/hero/mateo-sticker.png';
+import halftone from '../assets/hero/mateo-halftone.png';
+import Sparkle from './deco/Sparkle.astro';
+import ScribbleArrow from './deco/ScribbleArrow.astro';
+import Cursor from './deco/Cursor.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
@@ -17,32 +21,57 @@ const t = useTranslations(lang);
 <section class="dot-grid section !pt-12 md:!pt-16" aria-labelledby="hero-title">
   <div class="container-nb grid gap-12 lg:grid-cols-[1.6fr_1fr] lg:gap-16 items-center">
     <div>
-      <p class="eyebrow eyebrow-boxed">{t.hero.eyebrow}</p>
-      <h1 id="hero-title" class="h-display">
-        {t.hero.titleA} <span class="highlight bg-yellow">{t.hero.titleHighlight}</span> {t.hero.titleB}
+      <p class="eyebrow eyebrow-boxed" data-intro style="--i:0">{t.hero.eyebrow}</p>
+      <h1 id="hero-title" class="h-display" data-intro style="--i:1">
+        {t.hero.titleA} <span class="highlight bg-electric">{t.hero.titleHighlight}</span> {t.hero.titleB}
       </h1>
-      <p class="lead mt-6">{t.hero.lead}</p>
-      <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-4">
+      <p class="lead mt-6" data-intro style="--i:2">{t.hero.lead}</p>
+      <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-4" data-intro style="--i:3">
         <Button href="#work" variant="primary"><ArrowIcon slot="icon" />{t.hero.ctaPrimary}</Button>
         <Button href={site.cvPath} variant="secondary" download><DownloadIcon slot="icon" />{t.hero.ctaCv}</Button>
         <Button href={waLink(t.hero.waMessage)} variant="whatsapp" external><WhatsappIcon slot="icon" />{t.hero.ctaWhatsapp}</Button>
       </div>
-      <p class="mt-6"><Chip>{t.hero.location}</Chip></p>
+      <p class="mt-6" data-intro style="--i:4"><Chip>{t.hero.location}</Chip></p>
     </div>
-    <div class="relative mx-auto w-full max-w-[22rem] lg:max-w-none pl-4 pb-4">
-      <div class="frame" style="--frame-accent: var(--nb-violet)">
-        <Picture
-          src={photo}
-          formats={['avif', 'webp']}
-          widths={[320, 480, 640]}
-          sizes="(min-width: 1024px) 28rem, 22rem"
-          alt={t.hero.photoAlt}
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
+    <div class="relative mx-auto w-full max-w-[24rem] lg:max-w-none aspect-[1/0.98] mt-6 lg:mt-0 isolate" data-hero-visual data-reveal="group">
+      <img src={halftone.src} alt="" width={halftone.width} height={halftone.height} class="deco halftone-img absolute -bottom-8 -right-6 w-[62%] pointer-events-none select-none" loading="lazy" decoding="async" aria-hidden="true" data-hero-item data-reveal="pop" />
+      <div class="absolute inset-x-0 bottom-0 h-[74%] bg-electric grid-lines border-[3px] border-nb-line rounded-nb" aria-hidden="true" data-hero-item data-reveal="stamp"></div>
+      <Picture
+        src={cutout}
+        formats={['avif', 'webp']}
+        widths={[320, 480, 676]}
+        sizes="(min-width: 1024px) 26rem, 22rem"
+        alt={t.hero.photoAlt}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="absolute left-[3%] bottom-[3px] w-[94%] h-auto"
+        pictureAttributes={{ class: 'contents' }}
+        data-hero-item
+        data-reveal="lift"
+      />
+
+      <Sticker color="cyan" rotate={-6} class="absolute -top-3 right-0 sm:-right-2 z-10" data-hero-item data-reveal="pop">{t.hero.sticker}</Sticker>
+
+      <div class="deco hero-float absolute left-[-2%] bottom-[8%] z-10 w-[11.5rem] bg-nb-paper text-nb-ink border-[3px] border-nb-line rounded-nb shadow-nb-sm -rotate-3 hidden sm:block" aria-hidden="true" data-hero-item data-reveal="pop" data-float>
+        <div class="flex gap-1.5 px-2.5 py-1.5 border-b-[3px] border-nb-line bg-nb-sky text-nb-on-accent">
+          <span class="w-2.5 h-2.5 rounded-full border-2 border-nb-line bg-nb-paper"></span>
+          <span class="w-2.5 h-2.5 rounded-full border-2 border-nb-line bg-nb-paper"></span>
+          <span class="w-2.5 h-2.5 rounded-full border-2 border-nb-line bg-nb-paper"></span>
+        </div>
+        <p class="px-3 py-2 font-mono text-xs leading-5 font-bold">
+          <span class="block">$ deploy --prod <span class="text-nb-cobalt">&#10003;</span></span>
+          <span class="block">tests: passing</span>
+        </p>
       </div>
-      <Sticker color="mint" rotate={-6} class="absolute -top-3 right-0 sm:-right-2">{t.hero.sticker}</Sticker>
+
+      <span class="deco chip bg-nb-ice text-nb-on-accent absolute z-10 right-[-2%] top-[40%] rotate-6 shadow-nb-sm hidden sm:inline-flex" aria-hidden="true" data-hero-item data-reveal="pop" data-float>React</span>
+      <span class="deco chip bg-cyan absolute z-10 left-[-1%] top-[26%] -rotate-6 shadow-nb-sm" aria-hidden="true" data-hero-item data-reveal="pop" data-float>TypeScript</span>
+      <span class="deco chip bg-periwinkle absolute z-10 right-[4%] bottom-[-5%] rotate-3 shadow-nb-sm" aria-hidden="true" data-hero-item data-reveal="pop" data-float>Node.js</span>
+
+      <Sparkle size={52} class="absolute z-10 left-[10%] -top-5 -rotate-12 text-nb-cyan hidden sm:block" data-hero-item data-reveal="pop" data-float="twinkle" />
+      <ScribbleArrow size={84} class="absolute z-10 -left-12 bottom-[40%] text-nb-ink hidden xl:block" data-hero-item data-reveal="pop" />
+      <Cursor size={36} class="absolute z-10 right-[22%] bottom-[24%] text-nb-sky hidden md:block" data-hero-item data-reveal="pop" data-float />
     </div>
   </div>
 </section>
