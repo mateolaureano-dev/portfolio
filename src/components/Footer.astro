@@ -1,0 +1,27 @@
+---
+import type { Lang } from '../i18n/ui';
+import { useTranslations, homePath } from '../i18n/utils';
+import { site, waLink, mailLink } from '../config/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+const home = homePath(lang);
+const link = 'inline-flex items-center min-h-[48px] font-bold underline underline-offset-4 text-nb-bg hover:text-nb-yellow';
+---
+<footer class="bg-nb-ink text-nb-bg py-12">
+  <div class="container-nb flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+    <div>
+      <p class="font-display text-2xl">{site.name}</p>
+      <p class="mt-2">{t.footer.madeIn}</p>
+      <p class="mt-1 text-sm opacity-80">&copy; {year} {site.name}. {t.footer.rights}</p>
+    </div>
+    <ul class="flex flex-wrap gap-x-6">
+      <li><a class={link} href={mailLink(t.contact.emailSubject)}>Email</a></li>
+      <li><a class={link} href={waLink(t.contact.waMessage)} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+      <li><a class={link} href={site.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class={link} href={site.cvPath} download>CV</a></li>
+      <li><a class={link} href={`${home === '/' ? '' : home}#top`}>{t.footer.backToTop}</a></li>
+    </ul>
+  </div>
+</footer>

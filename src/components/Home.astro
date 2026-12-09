@@ -1,0 +1,54 @@
+---
+import type { Lang } from '../i18n/ui';
+import { getImage } from 'astro:assets';
+import { useTranslations, htmlLang } from '../i18n/utils';
+import { personLd } from '../lib/person';
+import photo from '../assets/mateo.png';
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Metrics from './Metrics.astro';
+import Projects from './Projects.astro';
+import Process from './Process.astro';
+import Stack from './Stack.astro';
+import Differentiators from './Differentiators.astro';
+import Experience from './Experience.astro';
+import Contact from './Contact.astro';
+import Footer from './Footer.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const siteUrl = Astro.site!;
+const photoImg = await getImage({ src: photo, width: 640, format: 'jpg' });
+const url = new URL(Astro.url.pathname, siteUrl).href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url,
+    name: t.meta.title,
+    description: t.meta.description,
+    inLanguage: htmlLang[lang],
+    mainEntity: personLd({
+      siteUrl,
+      image: new URL(photoImg.src, siteUrl).href,
+      jobTitle: lang === 'es' ? 'Desarrollador Full Stack' : 'Full Stack Developer',
+    }),
+  },
+];
+---
+<Base lang={lang} title={t.meta.title} description={t.meta.description} jsonLd={jsonLd}>
+  <div id="top"></div>
+  <Header lang={lang} />
+  <main id="main">
+    <Hero lang={lang} />
+    <Metrics lang={lang} />
+    <Projects lang={lang} />
+    <Process lang={lang} />
+    <Stack lang={lang} />
+    <Differentiators lang={lang} />
+    <Experience lang={lang} />
+    <Contact lang={lang} />
+  </main>
+  <Footer lang={lang} />
+</Base>

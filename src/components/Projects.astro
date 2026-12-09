@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import SectionHeader from './ui/SectionHeader.astro';
+import ProjectCard from './ProjectCard.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const entries = (await getCollection('projects', (e) => e.id.startsWith(lang + '/'))).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const featured = entries.find((e) => e.data.featured);
+const rest = entries.filter((e) => e !== featured);
+---
+<section id="work" class="section" aria-labelledby="work-title">
+  <div class="container-nb">
+    <SectionHeader id="work-title" eyebrow={t.projects.eyebrow} title={t.projects.title} lead={t.projects.lead} />
+    <div class="grid gap-10">
+      {featured && <ProjectCard lang={lang} entry={featured} big />}
+      <div class="grid gap-10 md:grid-cols-2">
+        {rest.map((e) => <ProjectCard lang={lang} entry={e} />)}
+      </div>
+    </div>
+  </div>
+</section>

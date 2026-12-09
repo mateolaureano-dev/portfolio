@@ -1,0 +1,31 @@
+---
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import SectionHeader from './ui/SectionHeader.astro';
+import { accentBg } from './accent';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const accents = ['mint', 'violet'] as const;
+---
+<section id="diff" class="section bg-nb-paper border-y-[3px] border-nb-ink" aria-labelledby="diff-title">
+  <div class="container-nb">
+    <SectionHeader id="diff-title" eyebrow={t.diff.eyebrow} title={t.diff.title} />
+    <div class="grid gap-8 lg:grid-cols-2">
+      {t.diff.items.map((it, i) => (
+        <div class="card">
+          <div class:list={['card-header', accentBg[accents[i % 2]]]}>0{i + 1}</div>
+          <div class="card-body flex flex-col gap-4">
+            <h3>{it.title}</h3>
+            <p class="lead">{it.desc}</p>
+            <ul class="flex flex-col gap-2">
+              {it.points.map((p) => (
+                <li class="flex gap-3"><span class="mt-[0.55em] w-3 h-3 shrink-0 bg-nb-ink" aria-hidden="true"></span><span>{p}</span></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

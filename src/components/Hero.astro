@@ -1,0 +1,48 @@
+---
+import { Picture } from 'astro:assets';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { site, waLink } from '../config/site';
+import Button from './ui/Button.astro';
+import Chip from './ui/Chip.astro';
+import Sticker from './ui/Sticker.astro';
+import ArrowIcon from './icons/ArrowIcon.astro';
+import DownloadIcon from './icons/DownloadIcon.astro';
+import WhatsappIcon from './icons/WhatsappIcon.astro';
+import photo from '../assets/mateo.png';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section class="dot-grid section !pt-12 md:!pt-16" aria-labelledby="hero-title">
+  <div class="container-nb grid gap-12 lg:grid-cols-[1.6fr_1fr] lg:gap-16 items-center">
+    <div>
+      <p class="eyebrow eyebrow-boxed">{t.hero.eyebrow}</p>
+      <h1 id="hero-title" class="h-display">
+        {t.hero.titleA} <span class="highlight bg-yellow">{t.hero.titleHighlight}</span> {t.hero.titleB}
+      </h1>
+      <p class="lead mt-6">{t.hero.lead}</p>
+      <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-4">
+        <Button href="#work" variant="primary"><ArrowIcon slot="icon" />{t.hero.ctaPrimary}</Button>
+        <Button href={site.cvPath} variant="secondary" download><DownloadIcon slot="icon" />{t.hero.ctaCv}</Button>
+        <Button href={waLink(t.hero.waMessage)} variant="whatsapp" external><WhatsappIcon slot="icon" />{t.hero.ctaWhatsapp}</Button>
+      </div>
+      <p class="mt-6"><Chip>{t.hero.location}</Chip></p>
+    </div>
+    <div class="relative mx-auto w-full max-w-[22rem] lg:max-w-none pl-4 pb-4">
+      <div class="frame" style="--frame-accent: var(--nb-violet)">
+        <Picture
+          src={photo}
+          formats={['avif', 'webp']}
+          widths={[320, 480, 640]}
+          sizes="(min-width: 1024px) 28rem, 22rem"
+          alt={t.hero.photoAlt}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+      <Sticker color="mint" rotate={-6} class="absolute -top-3 right-0 sm:-right-2">{t.hero.sticker}</Sticker>
+    </div>
+  </div>
+</section>

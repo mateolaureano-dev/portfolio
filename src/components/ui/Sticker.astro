@@ -1,0 +1,18 @@
+---
+interface Props {
+  color?: 'yellow' | 'coral' | 'mint' | 'blue' | 'violet' | 'pink';
+  rotate?: number; // grados, entre -8 y 8
+  class?: string;
+}
+const { color = 'yellow', rotate = -4, class: extra = '' } = Astro.props;
+const colors = {
+  yellow: 'bg-nb-yellow',
+  coral: 'bg-nb-coral',
+  mint: 'bg-nb-mint',
+  blue: 'bg-nb-blue',
+  violet: 'bg-nb-violet',
+  pink: 'bg-nb-pink',
+} as const;
+const deg = Math.max(-8, Math.min(8, rotate));
+---
+<span class:list={['sticker', colors[color], extra]} style={`--rot:${deg}deg`}><slot /></span>

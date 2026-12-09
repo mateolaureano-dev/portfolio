@@ -1,0 +1,141 @@
+---
+import { Image, getImage } from 'astro:assets';
+import photo from '../assets/mateo.png';
+import { personLd } from '../lib/person';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import type { Lang } from '../i18n/ui';
+import { useTranslations, htmlLang, homePath, projectPath, slugFromId } from '../i18n/utils';
+import { waLink } from '../config/site';
+import { accentBg } from './accent';
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Button from './ui/Button.astro';
+import Chip from './ui/Chip.astro';
+import ArrowIcon from './icons/ArrowIcon.astro';
+import WhatsappIcon from './icons/WhatsappIcon.astro';
+interface Props { lang: Lang; entry: CollectionEntry<'projects'> }
+const { lang, entry } = Astro.props;
+const t = useTranslations(lang);
+const d = entry.data;
+const { Content } = await render(entry);
+const all = (await getCollection('projects', (e) => e.id.startsWith(lang + '/'))).sort((a, b) => a.data.order - b.data.order);
+const idx = all.findIndex((e) => e.id === entry.id);
+const next = all[(idx + 1) % all.length];
+const back = `${homePath(lang) === '/' ? '/' : homePath(lang)}#work`;
+
+const siteUrl = Astro.site!;
+const pageUrl = new URL(Astro.url.pathname, siteUrl).href;
+const cover = d.cover ? await getImage({ src: d.cover, width: 1200, format: 'jpg' }) : undefined;
+const ogImage = cover ? new URL(cover.src, siteUrl).href : undefined;
+const photoImg = await getImage({ src: photo, width: 640, format: 'jpg' });
+const person = personLd({
+  siteUrl,
+  image: new URL(photoImg.src, siteUrl).href,
+  jobTitle: lang === 'es' ? 'Desarrollador Full Stack' : 'Full Stack Developer',
+});
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: d.title,
+    description: d.summary,
+    url: pageUrl,
+    inLanguage: htmlLang[lang],
+    ...(ogImage ? { image: ogImage } : {}),
+    ...(d.url ? { sameAs: [d.url] } : {}),
+    keywords: d.stack.join(', '),
+    dateCreated: d.year.match(/\d{4}/)?.[0],
+    creator: person,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: lang === 'es' ? 'Inicio' : 'Home', item: new URL(homePath(lang), siteUrl).href },
+      { '@type': 'ListItem', position: 2, name: d.title, item: pageUrl },
+    ],
+  },
+];
+---
+<Base lang={lang} title={`${d.title} — ${t.meta.title}`} description={d.summary} ogType="article" ogImage={ogImage} ogImageAlt={d.coverAlt ?? d.title} jsonLd={jsonLd}>
+  <Header lang={lang} />
+  <main id="main">
+    <section class:list={['section !pb-12 border-b-[3px] border-nb-ink dot-grid', accentBg[d.accent]]} aria-labelledby="case-title">
+      <div class="container-nb">
+        <a href={back} class="inline-flex items-center min-h-[48px] font-bold text-nb-ink underline underline-offset-4">&larr; {t.caseStudy.back}</a>
+        <p class="eyebrow eyebrow-boxed block w-fit mt-4">{t.projects.eyebrow}</p>
+        <h1 id="case-title" class="h-display break-words">{d.title}</h1>
+        <p class="lead mt-6 !text-nb-ink">{d.summary}</p>
+      </div>
+    </section>
+
+    <section class="section !pb-8">
+      <div class="container-nb grid gap-10 lg:grid-cols-[1fr_2fr]">
+        <dl class="card card-body flex flex-col gap-4 self-start">
+          <div><dt class="eyebrow !mb-0">{t.caseStudy.client}</dt><dd class="font-bold">{d.client}</dd></div>
+          <div><dt class="eyebrow !mb-0">{t.caseStudy.role}</dt><dd class="font-bold">{d.role}</dd></div>
+          <div><dt class="eyebrow !mb-0">{t.caseStudy.year}</dt><dd class="font-bold">{d.year}</dd></div>
+          <div>
+            <dt class="eyebrow">{t.caseStudy.stack}</dt>
+            <dd><ul class="flex flex-wrap gap-2">{d.stack.map((s) => <li><Chip>{s}</Chip></li>)}</ul></dd>
+          </div>
+          <div>
+            {d.url ? (
+              <Button href={d.url} variant="primary" external><ArrowIcon slot="icon" />{t.caseStudy.visit}</Button>
+            ) : (
+              <p class="text-nb-ink-soft">{t.caseStudy.noLink}</p>
+            )}
+          </div>
+        </dl>
+        <div class="flex flex-col gap-10 min-w-0">
+          {d.cover && (
+            <div class="frame" style={`--frame-accent: var(--nb-${d.accent})`}>
+              <Image src={d.cover} alt={d.coverAlt ?? d.title} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 760px, 90vw" loading="eager" fetchpriority="high" class="border-0" />
+            </div>
+          )}
+          {d.metrics.length > 0 && (
+            <div>
+              <h2 class="h-section !text-[length:var(--fs-h3)] mb-4">{t.caseStudy.results}</h2>
+              <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {d.metrics.map((m) => (
+                  <li class="card card-body !p-4">
+                    <p class="font-display text-4xl leading-none break-words">{m.value}</p>
+                    <p class="mt-2">{m.label}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <section class="section !pt-8">
+      <div class="container-nb">
+        <div class="prose-nb"><Content /></div>
+      </div>
+    </section>
+
+    <section class="section !pt-0" aria-labelledby="case-cta">
+      <div class="container-nb">
+        <div class="card bg-nb-yellow">
+          <div class="card-body flex flex-col gap-4 items-start !bg-nb-yellow">
+            <h2 id="case-cta" class="h-section">{t.caseStudy.ctaTitle}</h2>
+            <p class="lead !text-nb-ink">{t.caseStudy.ctaText}</p>
+            <Button href={waLink(t.caseStudy.waMessage.replace('{project}', d.title))} variant="whatsapp" external>
+              <WhatsappIcon slot="icon" />{t.caseStudy.ctaButton}
+            </Button>
+          </div>
+        </div>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <Button href={back} variant="secondary">&larr; {t.caseStudy.back}</Button>
+          {next && next.id !== entry.id && (
+            <Button href={projectPath(lang, slugFromId(next.id))} variant="primary">{next.data.title}<ArrowIcon slot="icon" /></Button>
+          )}
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer lang={lang} />
+</Base>

@@ -1,0 +1,25 @@
+---
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import SectionHeader from './ui/SectionHeader.astro';
+import Chip from './ui/Chip.astro';
+import { accentBg, accentCycle } from './accent';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section id="stack" class="section" aria-labelledby="stack-title">
+  <div class="container-nb">
+    <SectionHeader id="stack-title" eyebrow={t.stack.eyebrow} title={t.stack.title} lead={t.stack.lead} />
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {t.stack.groups.map((g, i) => (
+        <div class="card">
+          <h3 class:list={['card-header !text-base', accentBg[accentCycle[(i + 2) % accentCycle.length]]]}>{g.name}</h3>
+          <ul class="card-body flex flex-wrap gap-2">
+            {g.items.map((it) => <li><Chip>{it}</Chip></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

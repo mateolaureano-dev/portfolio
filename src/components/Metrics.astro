@@ -1,0 +1,26 @@
+---
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const items = t.metrics.items;
+---
+<section aria-label={t.metrics.label} class="marquee">
+  <ul class="sr-only">
+    {items.map((i) => <li>{i.value} {i.label}</li>)}
+  </ul>
+  <div class="marquee-track gap-0" aria-hidden="true">
+    {[0, 1].map(() => (
+      <div class="flex gap-8 pr-8 items-baseline shrink-0">
+        {items.map((i) => (
+          <span class="inline-flex items-baseline gap-3">
+            <span class="text-[1.9em] leading-none">{i.value}</span>
+            <span class="font-body text-base font-bold">{i.label}</span>
+            <span class="font-display" aria-hidden="true">✺</span>
+          </span>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>

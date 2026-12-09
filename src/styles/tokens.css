@@ -1,0 +1,59 @@
+/* Tokens del sistema neobrutalista. Fuente única de verdad.
+   Contraste calculado (WCAG 2.x) de --nb-ink (#111111, L=0.0056) sobre cada acento. */
+:root {
+  /* Superficies */
+  --nb-bg: #fff8e7;        /* crema de página */
+  --nb-paper: #ffffff;     /* cards */
+  --nb-ink: #111111;       /* texto, bordes, sombras (17.9:1 sobre bg) */
+  --nb-ink-soft: #3d3d3d;  /* texto secundario (9.7:1 sobre bg) */
+
+  /* Acentos: SIEMPRE con texto --nb-ink */
+  --nb-yellow: #ffd60a;    /* 13.4:1 */
+  --nb-coral:  #ff6b6b;    /* 6.8:1 */
+  --nb-mint:   #3ddc97;    /* 10.7:1 */
+  --nb-blue:   #5b8cff;    /* 6.0:1 */
+  --nb-violet: #b794f6;    /* 7.7:1 */
+  --nb-pink:   #ff9fd6;    /* 10.1:1 */
+
+  /* Líneas y profundidad */
+  --nb-border-w: 3px;
+  --nb-border-w-thin: 2px;
+  --nb-border: var(--nb-border-w) solid var(--nb-ink);
+  --nb-border-thin: var(--nb-border-w-thin) solid var(--nb-ink);
+  --nb-shadow-sm: 3px 3px 0 0 var(--nb-ink);
+  --nb-shadow:    6px 6px 0 0 var(--nb-ink);
+  --nb-shadow-hover: 8px 8px 0 0 var(--nb-ink);
+  --nb-shadow-lg: 10px 10px 0 0 var(--nb-ink);
+  --nb-shadow-none: 0 0 0 0 var(--nb-ink);
+  --nb-radius: 10px;
+  --nb-radius-pill: 999px;
+
+  /* Tipografía */
+  --nb-font-display: "Archivo Black", "Arial Black", sans-serif;
+  --nb-font-body: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
+  --nb-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --fs-hero: clamp(2.75rem, 5vw + 1rem, 4.9rem);
+  --fs-h2:   clamp(2rem, 4.5vw + 0.5rem, 4rem);
+  --fs-h3:   clamp(1.35rem, 1.5vw + 0.9rem, 1.9rem);
+  --fs-lead: clamp(1.1rem, 0.6vw + 1rem, 1.4rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+  --lh-tight: 1.02;
+  --lh-body: 1.6;
+
+  /* Espacio (base 4px) */
+  --sp-1: 0.25rem; --sp-2: 0.5rem; --sp-3: 0.75rem; --sp-4: 1rem; --sp-6: 1.5rem;
+  --sp-8: 2rem; --sp-12: 3rem; --sp-16: 4rem; --sp-24: 6rem;
+  --container: 1200px;
+  --header-h: 4.5rem;      /* alto del header sticky, para scroll-margin */
+  --tap: 48px;             /* tamaño mínimo de tap */
+
+  /* Textura */
+  --nb-dot: color-mix(in srgb, var(--nb-ink) 12%, transparent);
+  --nb-dot-size: 22px;
+
+  /* Movimiento */
+  --dur-fast: 120ms; --dur: 200ms;
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.3, 1.3);
+  --dur-marquee: 30s;
+}

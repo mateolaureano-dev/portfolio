@@ -1,0 +1,25 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'whatsapp';
+  external?: boolean;
+  download?: boolean;
+  class?: string;
+}
+const { href, variant = 'primary', external = false, download = false, class: extra = '' } = Astro.props;
+const variants = {
+  primary: 'btn-primary',
+  secondary: 'btn-secondary',
+  whatsapp: 'btn-whatsapp',
+} as const;
+---
+<a
+  href={href}
+  class:list={['btn', variants[variant], extra]}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  download={download ? '' : undefined}
+>
+  {Astro.slots.has('icon') && <span aria-hidden="true" class="inline-flex"><slot name="icon" /></span>}
+  <slot />
+</a>

@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import type { Lang } from '../i18n/ui';
+import { useTranslations, projectPath, slugFromId } from '../i18n/utils';
+import { accentBg } from './accent';
+import Chip from './ui/Chip.astro';
+import ArrowIcon from './icons/ArrowIcon.astro';
+interface Props { lang: Lang; entry: CollectionEntry<'projects'>; big?: boolean }
+const { lang, entry, big = false } = Astro.props;
+const t = useTranslations(lang);
+const d = entry.data;
+const href = projectPath(lang, slugFromId(entry.id));
+const bg = accentBg[d.accent];
+---
+<article class:list={['card card-interactive relative flex flex-col h-full', big && 'lg:grid lg:grid-cols-2']}>
+  <div class="flex flex-col border-b-[3px] border-nb-ink lg:border-b-0 lg:border-r-[3px]">
+    <div class:list={['card-header', bg]}>
+      <span>{d.year} · {d.client}{big ? ` · ${t.projects.flagship}` : ''}</span>
+    </div>
+    {d.cover ? (
+      <div class="p-4 bg-nb-paper flex-1 grid place-items-center">
+        <Image
+          src={d.cover}
+          alt={d.coverAlt ?? d.title}
+          widths={[360, 560, 800]}
+          sizes={big ? '(min-width: 1024px) 560px, 90vw' : '(min-width: 768px) 520px, 90vw'}
+          loading="lazy"
+          decoding="async"
+          class="w-full h-auto border-[3px] border-nb-ink rounded-nb"
+        />
+      </div>
+    ) : (
+      <div class:list={['dot-grid flex-1 p-6 flex flex-col justify-between gap-6 min-h-[14rem]', bg]} aria-hidden="true">
+        <span class="font-display text-[clamp(2.25rem,6vw,3.75rem)] leading-[0.95] break-words">{d.title}</span>
+        <span class="flex flex-wrap gap-2">
+          {d.stack.slice(0, 4).map((s) => <Chip>{s}</Chip>)}
+        </span>
+      </div>
+    )}
+  </div>
+  <div class="card-body flex flex-col gap-4 flex-1">
+    <h3><a href={href} class="text-nb-ink no-underline after:absolute after:inset-0 after:content-['']">{d.title}</a></h3>
+    <p>{d.summary}</p>
+    {d.metrics.length > 0 && (
+      <ul class="flex flex-wrap gap-2">
+        {d.metrics.map((m) => (
+          <li class="chip"><strong class="font-display font-normal">{m.value}</strong> {m.label}</li>
+        ))}
+      </ul>
+    )}
+    <ul class="flex flex-wrap gap-2" aria-label={t.projects.stackLabel}>
+      {d.stack.map((s) => <li><Chip>{s}</Chip></li>)}
+    </ul>
+    <div class="mt-auto pt-2 flex flex-wrap gap-3 relative z-10">
+      <span class="btn btn-primary" aria-hidden="true">{t.projects.viewCase}<ArrowIcon /></span>
+      {d.url && (
+        <a class="btn btn-secondary" href={d.url} target="_blank" rel="noopener noreferrer">{t.projects.live}<span class="sr-only"> ({d.title})</span></a>
+      )}
+    </div>
+  </div>
+</article>

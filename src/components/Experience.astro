@@ -1,0 +1,62 @@
+---
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import SectionHeader from './ui/SectionHeader.astro';
+import Chip from './ui/Chip.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const x = t.experience;
+---
+<section id="experience" class="section" aria-labelledby="exp-title">
+  <div class="container-nb">
+    <SectionHeader id="exp-title" eyebrow={x.eyebrow} title={x.title} />
+    <ol class="flex flex-col gap-8 border-l-[3px] border-nb-ink pl-6 md:pl-10 ml-1">
+      {x.jobs.map((j) => (
+        <li class="relative">
+          <span class="absolute -left-[calc(1.5rem+9.5px)] md:-left-[calc(2.5rem+9.5px)] top-6 w-4 h-4 bg-nb-yellow border-[3px] border-nb-ink" aria-hidden="true"></span>
+          <div class="card">
+            <div class="card-header flex flex-wrap justify-between gap-2"><span>{j.period}</span><span>{j.place}</span></div>
+            <div class="card-body">
+              <h3>{j.role}</h3>
+              <p class="font-bold mt-1">{j.org}</p>
+              <ul class="mt-4 flex flex-col gap-2 list-disc pl-5 marker:text-nb-ink">
+                {j.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-16 grid gap-8 lg:grid-cols-3">
+      <div>
+        <h3 class="mb-4">{x.educationTitle}</h3>
+        <ul class="flex flex-col gap-6">
+          {x.education.map((e) => (
+            <li class="card card-body bg-nb-paper">
+              <p class="font-mono text-sm font-bold">{e.period}</p>
+              <p class="font-display text-lg mt-1">{e.title}</p>
+              <p class="mt-1">{e.org}</p>
+              <p class="mt-1 text-nb-ink-soft">{e.note}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4">{x.volunteerTitle}</h3>
+        <div class="card card-body bg-nb-mint">
+          <p class="font-display text-lg">{x.volunteer.title}</p>
+          <p class="mt-1 font-bold">{x.volunteer.org}</p>
+          <p class="mt-2">{x.volunteer.desc}</p>
+        </div>
+      </div>
+      <div>
+        <h3 class="mb-4">{x.languagesTitle}</h3>
+        <ul class="flex flex-wrap gap-2">
+          {x.languages.map((l) => <li><Chip color="yellow">{l}</Chip></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

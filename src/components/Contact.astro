@@ -1,0 +1,28 @@
+---
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { site, waLink, mailLink } from '../config/site';
+import Button from './ui/Button.astro';
+import Sticker from './ui/Sticker.astro';
+import MailIcon from './icons/MailIcon.astro';
+import WhatsappIcon from './icons/WhatsappIcon.astro';
+import DownloadIcon from './icons/DownloadIcon.astro';
+import GithubIcon from './icons/GithubIcon.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+<section id="contact" class="section bg-nb-yellow border-y-[3px] border-nb-ink dot-grid relative overflow-x-clip" aria-labelledby="contact-title">
+  <div class="container-nb">
+    <Sticker color="mint" rotate={5} class="mb-6">{t.contact.available}</Sticker>
+    <p class="eyebrow eyebrow-boxed block w-fit">{t.contact.eyebrow}</p>
+    <h2 id="contact-title" class="h-display">{t.contact.title}</h2>
+    <p class="lead mt-6 !text-nb-ink">{t.contact.lead}</p>
+    <div class="mt-8 flex flex-col sm:flex-row sm:flex-wrap gap-4">
+      <Button href={mailLink(t.contact.emailSubject)} variant="secondary"><MailIcon slot="icon" />{t.contact.email}</Button>
+      <Button href={waLink(t.contact.waMessage)} variant="whatsapp" external><WhatsappIcon slot="icon" />{t.contact.whatsapp}</Button>
+      <Button href={site.cvPath} variant="secondary" download><DownloadIcon slot="icon" />{t.contact.cv}</Button>
+      <Button href={site.github} variant="secondary" external><GithubIcon slot="icon" />{t.contact.github}</Button>
+    </div>
+  </div>
+</section>
